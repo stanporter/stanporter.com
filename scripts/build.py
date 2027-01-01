@@ -15,6 +15,7 @@ AUTHOR_LINE = (
     "airports, hotel rooms, and hops long and short."
 )
 COMING_NEXT_TITLE = "The Emperor's Swords of Damocles"
+MAGNET_URL = "https://dl.bookfunnel.com/j8ykr7ugfv"
 MAGNET_GIFT = (
     "Free for subscribers: Mara Chen - Read Everything First is a standalone novella "
     "and prequel companion to Miller's Guy (Eli). Read it first, or anytime."
@@ -179,7 +180,7 @@ def buy_html(book: dict) -> str:
     if book.get("buyUrl"):
         return f'<p><a class="button" href="{esc(book["buyUrl"])}">Buy</a></p>'
     if book.get("readerMagnet"):
-        return '<p><a href="/newsletter">Get it with the newsletter</a></p>'
+        return f'<p><a class="button" href="{esc(MAGNET_URL)}">Get the free novella</a></p>'
     return f'<p class="coming-release">Coming {esc(book["releaseLabel"])}</p>'
 
 
@@ -371,7 +372,7 @@ def home_page() -> str:
             <p class="desc">{esc(book["description"])}</p>
             <div class="actions">
               <a class="button" href="/books#{esc(book["id"])}">Book details</a>
-              <a class="button button-ghost" href="/newsletter">Get a free novella</a>
+              <a class="button" href="{esc(MAGNET_URL)}">Get the free novella</a>
             </div>
           </div>
         </div>
@@ -384,7 +385,7 @@ def home_page() -> str:
           <p>{esc(MAGNET_GIFT)}</p>
           <p class="desc">{esc(magnet["description"])}</p>
           <div class="actions">
-            <a class="button" href="/newsletter">Get a free novella</a>
+            <a class="button" href="{esc(MAGNET_URL)}">Get the free novella</a>
           </div>
         </div>
       </section>
@@ -441,7 +442,10 @@ def newsletter_page() -> str:
       </section>
       <section class="section prose">
         <p>{esc(magnet["description"])}</p>
-        <p>The newsletter is for release news.</p>
+        <div class="actions">
+          <a class="button" href="{esc(MAGNET_URL)}">Get the free novella</a>
+        </div>
+        <p>The form below is for readers who only want the newsletter.</p>
         <div class="ml-embedded" data-form="AAg98r"></div>
         <noscript><p>Sign-up needs JavaScript. Or email stan@stanporter.com.</p></noscript>
         <p class="form-fallback">Or email <a href="mailto:stan@stanporter.com">stan@stanporter.com</a>.</p>
@@ -500,14 +504,14 @@ def privacy_page() -> str:
         <p>If you write to the contact address, the email and whatever you include in it are received so the message can be answered.</p>
 
         <h2>Newsletter sign-ups</h2>
-        <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella offered to subscribers is Mara Chen - Read Everything First, a standalone novella and prequel companion to Miller's Guy (Eli).</p>
+        <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella is Mara Chen - Read Everything First. It is a standalone novella and a prequel companion to Miller's Guy (Eli).</p>
         <p>The Dust Hold teaser test stores only the letter A or B in this browser, so the same cut is shown again. That preference stays on the device. It is not sent with the sign-up form, and it is not used to identify you.</p>
 
         <h2>ARC waitlist</h2>
         <p>The <a href="/arc">ARC page</a> is the waitlist for advance reader copies. Those sign-ups are processed by MailerLite, the same service that processes the newsletter. MailerLite stores the email address, first name, and any optional review location you give, and places the sign-up in the ARC waitlist group. Applicants are invited as spots open. The waitlist is not the ARC team group.</p>
 
         <h2>Book deliveries and advance copies</h2>
-        <p>Book deliveries, and ARC or beta downloads, are handled through BookFunnel. BookFunnel receives the details needed to deliver the file you asked for.</p>
+        <p>The free novella download is handled through BookFunnel. Readers enter an email address on that page to receive the file and join the newsletter. Book deliveries and ARC or beta downloads are also handled through BookFunnel. BookFunnel receives the details needed to deliver the file you asked for.</p>
 
         <h2>Email</h2>
         <p>Email sent to the author address is handled by Proton Mail.</p>
