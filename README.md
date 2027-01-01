@@ -8,21 +8,21 @@ The files are meant to be served from the domain root. `CNAME` contains `stanpor
 
 - `/` Home
 - `/books` Catalog
-- `/newsletter` Sign-up placeholder and free novella
-- `/arc` ARC waitlist placeholder
+- `/newsletter` Sign-up and free novella
+- `/arc` ARC waitlist
 - `/about` Author biography
 - `/privacy` Privacy policy
 - `/contact` Contact email
 
 ## Update the catalog
 
-Edit `data/books.json`, then run:
+The catalog is grouped by world, then by series. Edit `data/books.json`, then run:
 
 ```sh
 python3 scripts/build.py
 ```
 
-That rewrites the HTML pages. Buy links go in each book's `buyUrl`. Leave `null` to keep the placeholder.
+That rewrites the HTML pages. Buy links go in each book's `buyUrl`. Leave `null` to show the coming date.
 
 ## Dust Hold teaser test
 
@@ -35,7 +35,7 @@ Force a cut for testing:
 - `/?teaser=a`
 - `/?teaser=b`
 
-The same letter is written to the newsletter placeholder as `data-teaser-variant` and as a hidden input named `teaser_variant`.
+The same letter is written to the newsletter form wrapper as `data-teaser-variant` and as a hidden input named `teaser_variant`.
 
 ## Local preview
 
@@ -49,7 +49,7 @@ Then open `http://127.0.0.1:4173/` and `http://127.0.0.1:4173/privacy`.
 
 Accent color is `#C9A24A`. The header uses the transparent SP bar beside the wordmark. Favicon files are `favicon.ico` and `favicon-32.png`. The Apple touch icon is `apple-touch-icon.png`.
 
-## Placeholders still open
+## Still to add
 
 - Buy links
 - MailerLite newsletter embed

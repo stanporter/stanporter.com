@@ -15,6 +15,10 @@ AUTHOR_LINE = (
     "airports, hotel rooms, and hops long and short."
 )
 COMING_NEXT_TITLE = "The Emperor's Swords of Damocles"
+MAGNET_GIFT = (
+    "Free for subscribers: Mara Chen - Read Everything First, a standalone novella "
+    "and prequel companion to Miller's Guy (Eli). Read it first, or anytime."
+)
 COMING_NEXT_BLURB = (
     "The Empire spans the stars and long ago stopped looking down. Hidden in its lodges, "
     "an order with no master plan finds the rare few willing to hang a blade over the throne. "
@@ -50,6 +54,20 @@ def find_book(book_id: str) -> tuple[dict, dict]:
             if book["id"] == book_id:
                 return series, book
     raise KeyError(book_id)
+
+
+def find_series(series_id: str) -> dict:
+    for series in DATA["series"]:
+        if series["id"] == series_id:
+            return series
+    raise KeyError(series_id)
+
+
+def world_for_series(series_id: str) -> dict:
+    for world in DATA["worlds"]:
+        if series_id in world.get("seriesIds", []):
+            return world
+    raise KeyError(series_id)
 
 
 def nav_html(current: str) -> str:
@@ -113,20 +131,27 @@ def coming_next_card_html() -> str:
           </div>"""
 
 
-def coming_next_html(heading_id: str) -> str:
+def coming_next_card_article(heading_id: str, heading_tag: str = "h2") -> str:
     return f"""
-      <section class="section" aria-labelledby="{esc(heading_id)}">
-        <p class="kicker">Coming next</p>
         <article class="book" id="emperors-swords">
           {coming_next_card_html()}
           <div class="book-body">
-            <h2 id="{esc(heading_id)}">{esc(COMING_NEXT_TITLE)}</h2>
+            <p class="kicker">Coming next</p>
+            <{heading_tag} id="{esc(heading_id)}">{esc(COMING_NEXT_TITLE)}</{heading_tag}>
             <p class="desc">{esc(COMING_NEXT_BLURB)}</p>
             <div class="actions">
               <a class="button" href="/newsletter">Join the newsletter to hear when it's out</a>
             </div>
           </div>
-        </article>
+        </article>"""
+
+
+def coming_next_html(heading_id: str, world_name: str) -> str:
+    return f"""
+      <section class="section" aria-labelledby="{esc(heading_id)}">
+        <p class="kicker">{esc(world_name)}</p>
+        <h2 id="{esc(heading_id)}-heading">Coming next</h2>
+        {coming_next_card_article(heading_id)}
       </section>"""
 
 
@@ -146,15 +171,20 @@ def arc_cta_html() -> str:
 
 def buy_html(book: dict) -> str:
     if book.get("buyUrl"):
-        return f'<p><a href="{esc(book["buyUrl"])}">Buy</a></p>'
+        return f'<p><a class="button" href="{esc(book["buyUrl"])}">Buy</a></p>'
     if book.get("readerMagnet"):
         return '<p><a href="/newsletter">Get it with the newsletter</a></p>'
-    return '<p><span class="buy-placeholder">Buy link placeholder</span></p>'
+    return f'<p class="coming-release">Coming {esc(book["releaseLabel"])}</p>'
 
 
 def book_html(series: dict, book: dict, featured: bool = False) -> str:
     featured_class = " book-featured" if featured else ""
-    teaser = teaser_html("Dust Hold teaser. Tap play for sound.") if featured else ""
+    world = world_for_series(series["id"])
+    teaser = (
+        teaser_html(f"{world['name']} · Dust Hold teaser. Tap play for sound.")
+        if featured
+        else ""
+    )
     cover = cover_html(series, book, featured=featured)
     return f"""
         <article class="book{featured_class}" id="{esc(book["id"])}">
@@ -162,49 +192,99 @@ def book_html(series: dict, book: dict, featured: bool = False) -> str:
           {cover}
           <div class="book-body">
             <p class="kicker">{esc(series_label(series, book))}</p>
-            <h3>{esc(book["title"])}</h3>
+            <h4>{esc(book["title"])}</h4>
             <p class="date">{esc(book["releaseLabel"])}</p>
+            {magnet_note_html(book)}
             <p class="desc">{esc(book["description"])}</p>
             {buy_html(book)}
           </div>
         </article>"""
 
 
-def catalog_html() -> str:
-    blocks = []
-    for series in DATA["series"]:
-        books = []
-        for book in series["books"]:
-            books.append(book_html(series, book, featured=bool(book.get("teaser"))))
-        blocks.append(
-            f"""
+def magnet_note_html(book: dict) -> str:
+    if not book.get("readerMagnet"):
+        return ""
+    return f'<p class="magnet-note">{esc(MAGNET_GIFT)}</p>'
+
+
+def series_block_html(series: dict) -> str:
+    books = [
+        book_html(series, book, featured=bool(book.get("teaser")))
+        for book in series["books"]
+    ]
+    return f"""
       <section class="series-block" id="{esc(series["id"])}" aria-labelledby="{esc(series["id"])}-heading">
-        <h2 id="{esc(series["id"])}-heading">{esc(series["name"])}</h2>
+        <h3 id="{esc(series["id"])}-heading">{esc(series["name"])}</h3>
         <div class="book-list">
           {''.join(books)}
         </div>
+      </section>"""
+
+
+def catalog_html() -> str:
+    blocks = []
+    for world in DATA["worlds"]:
+        intro = f'<p class="world-intro">{esc(world["intro"])}</p>' if world.get("intro") else ""
+        if world.get("comingNext"):
+            inner = coming_next_card_article("coming-next-books", heading_tag="h3")
+        else:
+            inner = "\n".join(series_block_html(find_series(series_id)) for series_id in world["seriesIds"])
+        blocks.append(
+            f"""
+      <section class="world-block" id="{esc(world["id"])}" aria-labelledby="{esc(world["id"])}-heading">
+        <p class="kicker">World</p>
+        <h2 id="{esc(world["id"])}-heading">{esc(world["name"])}</h2>
+        {intro}
+        {inner}
       </section>"""
         )
     return "\n".join(blocks)
 
 
-def series_overview_html() -> str:
+def series_cards_html(series_ids: list[str]) -> str:
     cards = []
-    for series in DATA["series"]:
+    for series_id in series_ids:
+        series = find_series(series_id)
         count = len(series["books"])
         first = series["books"][0]
         if series["kind"] == "novellas":
-            detail = f"{count} novellas. Includes the free reader magnet, {first['title']}."
+            detail = (
+                f"{count} novellas. Includes the free reader magnet, {first['title']}, "
+                "a standalone novella and prequel companion to Miller's Guy (Eli)."
+            )
         else:
             detail = f"{count} books, beginning with {series_label(series, first)}: {first['title']}."
         cards.append(
             f"""
           <article class="series-card">
-            <h3><a href="/books#{esc(series["id"])}">{esc(series["name"])}</a></h3>
+            <h4><a href="/books#{esc(series["id"])}">{esc(series["name"])}</a></h4>
             <p class="muted">{esc(detail)}</p>
           </article>"""
         )
     return "\n".join(cards)
+
+
+def series_overview_html() -> str:
+    groups = []
+    for world in DATA["worlds"]:
+        intro = f'<p class="world-intro">{esc(world["intro"])}</p>' if world.get("intro") else ""
+        if world.get("comingNext"):
+            body = f"""
+        <p><a href="/books#{esc(world["id"])}">Coming next: {esc(COMING_NEXT_TITLE)}</a></p>"""
+        else:
+            body = f"""
+        <div class="series-grid">
+          {series_cards_html(world["seriesIds"])}
+        </div>"""
+        groups.append(
+            f"""
+        <section class="world-group" id="home-{esc(world["id"])}" aria-labelledby="home-{esc(world["id"])}-heading">
+          <h3 id="home-{esc(world["id"])}-heading"><a href="/books#{esc(world["id"])}">{esc(world["name"])}</a></h3>
+          {intro}
+          {body}
+        </section>"""
+        )
+    return "\n".join(groups)
 
 
 def layout(title: str, description: str, current: str, body: str, extra_head: str = "") -> str:
@@ -260,7 +340,9 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
 
 def home_page() -> str:
     series, book = find_book(DATA["nextReleaseId"])
-    magnet_series, magnet = find_book(DATA["readerMagnetId"])
+    world = world_for_series(series["id"])
+    _, magnet = find_book(DATA["readerMagnetId"])
+    coming_world = next(item for item in DATA["worlds"] if item.get("comingNext"))
     body = f"""
     <div class="wrap">
       <section class="hero">
@@ -271,13 +353,13 @@ def home_page() -> str:
       </section>
 
       <section class="section" aria-labelledby="next-release-heading">
-        <p class="kicker">Next release</p>
+        <p class="kicker">Next release · {esc(world["name"])}</p>
         <div class="release-layout">
-          {teaser_html("Miller's Guy (Eli) Book 1 teaser. Tap play for sound.")}
+          {teaser_html(f"{world['name']} · Miller's Guy (Eli) Book 1 teaser. Tap play for sound.")}
           <div class="release-copy">
             {cover_html(series, book, featured=True)}
             <h2 id="next-release-heading">{esc(book["title"])}</h2>
-            <p class="kicker">{esc(series_label(series, book))}</p>
+            <p class="kicker">{esc(world["name"])} · {esc(series_label(series, book))}</p>
             <p class="date">{esc(book["releaseLabel"])}</p>
             <p class="desc">{esc(book["description"])}</p>
             <div class="actions">
@@ -290,10 +372,10 @@ def home_page() -> str:
 
       <section class="section" aria-labelledby="magnet-heading">
         <div class="cta-panel">
-          <p class="kicker">Reader magnet</p>
+          <p class="kicker">Reader magnet · {esc(world["name"])}</p>
           <h2 id="magnet-heading">Get a free novella</h2>
-          <p>{esc(magnet["title"])} is free for newsletter subscribers.</p>
-          <p class="muted">{esc(series_label(magnet_series, magnet))}</p>
+          <p>{esc(MAGNET_GIFT)}</p>
+          <p class="desc">{esc(magnet["description"])}</p>
           <div class="actions">
             <a class="button" href="/newsletter">Get a free novella</a>
           </div>
@@ -302,13 +384,11 @@ def home_page() -> str:
 
       <section class="section" aria-labelledby="series-heading">
         <p class="kicker">Catalog</p>
-        <h2 id="series-heading">Series overview</h2>
-        <div class="series-grid">
-          {series_overview_html()}
-        </div>
+        <h2 id="series-heading">Worlds and series</h2>
+        {series_overview_html()}
       </section>
 
-      {coming_next_html("coming-next-home")}
+      {coming_next_html("coming-next-home", coming_world["name"])}
 
       {arc_cta_html()}
     </div>
@@ -328,16 +408,15 @@ def books_page() -> str:
         <p class="eyebrow">Catalog</p>
         <h1>Books</h1>
         <hr class="rule">
-        <p class="tagline">Every title is listed with its series name.</p>
+        <p class="tagline">Titles are grouped by world, then by series.</p>
       </section>
       {catalog_html()}
-      {coming_next_html("coming-next-books")}
       {arc_cta_html()}
     </div>
     """
     return layout(
         "Books",
-        "Books by Stan Porter, grouped by series, including Miller's Guy (Eli), Romeo Delta, novellas, The Legend, and Tradewind.",
+        "Books by Stan Porter, grouped by world: The Miller's Guy World and The Emperor's Swords of Damocles.",
         "/books",
         body,
     )
@@ -351,16 +430,15 @@ def newsletter_page() -> str:
         <p class="eyebrow">Newsletter</p>
         <h1>Get a free novella</h1>
         <hr class="rule">
-        <p class="tagline">{esc(magnet["title"])} is the reader magnet. Subscribe, and the novella is free.</p>
+        <p class="tagline">{esc(MAGNET_GIFT)}</p>
       </section>
       <section class="section prose">
+        <p>{esc(magnet["description"])}</p>
         <p>The newsletter is for release news.</p>
+        <p>Sign-up opens soon. Email <a href="mailto:stan@stanporter.com">stan@stanporter.com</a> and I'll add you.</p>
+        <!-- MailerLite newsletter embed goes in the wrapper below. Keep the hidden teaser_variant field; teaser.js sets it to A or B. -->
         <div class="mailerlite-slot" data-mailerlite-form data-teaser-variant="A">
-          <p class="kicker">MailerLite form placeholder</p>
-          <p>TODO: Paste the MailerLite embedded form here. This box is the marked place for that embed.</p>
-          <p class="muted">Until the form is embedded, this page does not collect email addresses.</p>
           <input type="hidden" name="teaser_variant" value="A">
-          <p class="muted">Hidden field hook: <code>teaser_variant</code> will be A or B, matching the Dust Hold teaser this visitor was shown.</p>
         </div>
         <p>See the <a href="/privacy">privacy policy</a> for how sign-up data will be handled.</p>
       </section>
@@ -368,7 +446,7 @@ def newsletter_page() -> str:
     """
     return layout(
         "Newsletter",
-        "Join the Stan Porter newsletter and get the free novella Mara Chen - Read Everything First.",
+        MAGNET_GIFT,
         "/newsletter",
         body,
     )
@@ -406,10 +484,7 @@ def privacy_page() -> str:
         <p class="tagline">Last updated: January 1, 2027</p>
       </section>
       <section class="section prose">
-        <div class="policy-note">
-          <p class="todo-mark">Template for the author to review</p>
-          <p>This page is a plain-English template for an author newsletter site. It is not legal advice. Review it and update it before relying on it.</p>
-        </div>
+        <!-- Template for the author to review. This page is a plain-English template for an author newsletter site. It is not legal advice. Review it and update it before relying on it. -->
 
         <h2>Who this covers</h2>
         <p>This policy describes the Stan Porter author site and the newsletter connected to it. The site is run under the pen name Stan Porter.</p>
@@ -419,7 +494,7 @@ def privacy_page() -> str:
         <p>If you write to the contact address, the email and whatever you include in it are received so the message can be answered.</p>
 
         <h2>Newsletter sign-ups</h2>
-        <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella offered to subscribers is Mara Chen - Read Everything First.</p>
+        <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella offered to subscribers is Mara Chen - Read Everything First, a standalone novella and prequel companion to Miller's Guy (Eli).</p>
         <p>The Dust Hold teaser test stores only the letter A or B in this browser, so the same cut is shown again. That value can be passed into the sign-up form as <code>teaser_variant</code> so sign-ups can be compared by teaser cut. It is not used to identify you.</p>
 
         <h2>ARC waitlist</h2>
@@ -470,12 +545,9 @@ def arc_page() -> str:
       <section class="section prose">
         <p>Readers on the team post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open. Non-reviewers are rotated out after each book.</p>
         <p>The form asks for an email address and a first name. Where you review is optional: Amazon, Goodreads, BookBub, or a blog or other place.</p>
-        <div class="mailerlite-slot" data-mailerlite-form data-mailerlite-group="ARC waitlist">
-          <p class="kicker">MailerLite form placeholder</p>
-          <p>TODO: Paste the MailerLite embedded form here. This form must add people to the MailerLite group <strong>ARC waitlist</strong>. Do not use the group ARC team.</p>
-          <p class="muted">Fields for that embed: email, first name, and optional “Where do you review?” with Amazon, Goodreads, BookBub, and blog/other.</p>
-          <p class="muted">Until the form is embedded, this page does not collect email addresses.</p>
-        </div>
+        <p>Applications open soon. Want a spot on the waitlist now? Email <a href="mailto:stan@stanporter.com?subject=ARC">stan@stanporter.com</a> with the subject ARC.</p>
+        <!-- MailerLite ARC embed goes in the wrapper below. The form must add people to the MailerLite group "ARC waitlist". Do not use the group "ARC team". Fields: email, first name, and optional "Where do you review?" with Amazon, Goodreads, BookBub, and blog/other. -->
+        <div class="mailerlite-slot" data-mailerlite-form data-mailerlite-group="ARC waitlist"></div>
         <p>See the <a href="/privacy">privacy policy</a> for how sign-up data will be handled.</p>
       </section>
     </div>

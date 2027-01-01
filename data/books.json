@@ -3,6 +3,19 @@
   "tagline": "Stan Porter writes science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.",
   "nextReleaseId": "dust-hold",
   "readerMagnetId": "read-everything-first",
+  "worlds": [
+    {
+      "id": "millers-guy-world",
+      "name": "The Miller's Guy World",
+      "intro": "The outer solar system, 2091–2156: one world, four series, three novellas.",
+      "seriesIds": ["millers-guy", "romeo-delta", "tradewind", "the-legend", "novellas"]
+    },
+    {
+      "id": "emperors-swords-world",
+      "name": "The Emperor's Swords of Damocles",
+      "comingNext": true
+    }
+  ],
   "series": [
     {
       "id": "millers-guy",
