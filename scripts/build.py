@@ -16,7 +16,7 @@ AUTHOR_LINE = (
 )
 COMING_NEXT_TITLE = "The Emperor's Swords of Damocles"
 MAGNET_GIFT = (
-    "Free for subscribers: Mara Chen - Read Everything First, a standalone novella "
+    "Free for subscribers: Mara Chen - Read Everything First is a standalone novella "
     "and prequel companion to Miller's Guy (Eli). Read it first, or anytime."
 )
 MAILERLITE_SCRIPT = (
@@ -28,7 +28,7 @@ MAILERLITE_SCRIPT = (
 COMING_NEXT_BLURB = (
     "The Empire spans the stars and long ago stopped looking down. Hidden in its lodges, "
     "an order with no master plan finds the rare few willing to hang a blade over the throne. "
-    "In Book 1, a newly made Sword comes to Low Harbor, a mining world that ran dry while the "
+    "In Book 1, a newly made Sword comes to Low Harbor. Low Harbor is a mining world that ran dry while the "
     "Empire looked away. A criminal cabal, a hard-handed corporation and the people caught "
     "between them all believe they're the good guys, and he has to learn whether the Empire "
     "is evil, neglectful, or simply too big to be anything else."
@@ -167,7 +167,7 @@ def arc_cta_html() -> str:
         <div class="cta-panel">
           <p class="kicker">Advance readers</p>
           <h2 id="arc-cta-heading">Join the ARC team</h2>
-          <p>Advance reader copies go to a capped team of about 100 readers who post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open.</p>
+          <p>Advance reader copies go to a capped team of about 100 readers who post an honest review of any rating on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open.</p>
           <div class="actions">
             <a class="button" href="/arc">Join the ARC team</a>
           </div>
@@ -255,11 +255,11 @@ def series_cards_html(series_ids: list[str]) -> str:
         first = series["books"][0]
         if series["kind"] == "novellas":
             detail = (
-                f"{count} novellas. Includes the free reader magnet, {first['title']}, "
-                "a standalone novella and prequel companion to Miller's Guy (Eli)."
+                f"{count} novellas. Includes the free reader magnet {first['title']}. "
+                "It is a standalone novella and prequel companion to Miller's Guy (Eli)."
             )
         else:
-            detail = f"{count} books, beginning with {series_label(series, first)}: {first['title']}."
+            detail = f"{count} books. The first is {series_label(series, first)}: {first['title']}."
         cards.append(
             f"""
           <article class="series-card">
@@ -423,7 +423,7 @@ def books_page() -> str:
     """
     return layout(
         "Books",
-        "Books by Stan Porter, grouped by world: The Miller's Guy World and The Emperor's Swords of Damocles.",
+        "Books by Stan Porter grouped by world: The Miller's Guy World and The Emperor's Swords of Damocles.",
         "/books",
         body,
     )
@@ -468,7 +468,7 @@ def about_page() -> str:
         <p class="tagline">{esc(AUTHOR_LINE)}</p>
       </section>
       <section class="section prose">
-        <p>Stan Porter writes in the long half of hurry-up-and-wait: airport gates, hotel rooms, meeting rooms where the meeting never quite starts, and the hops, long and short, in between. His first world began as a single note on a phone and grew, one delay at a time, into a mind map that looked like a spider's web, and then into twenty-four books. The next one is an empire. He writes the people who keep enormous systems running, and the ones who have to decide whether those systems deserve to.</p>
+        <p>Stan Porter writes in the long half of hurry-up-and-wait: airport gates, hotel rooms, meeting rooms where the meeting never quite starts, and the long and short hops in between. His first world began as a single note on a phone. One delay at a time it grew into a mind map that looked like a spider's web, and then into twenty-four books. The next one is an empire. He writes the people who keep enormous systems running and the ones who have to decide whether those systems deserve to.</p>
       </section>
     </div>
     """
@@ -549,7 +549,7 @@ def arc_page() -> str:
         <p class="tagline">Advance reader copies go to a capped team of about 100 readers.</p>
       </section>
       <section class="section prose">
-        <p>Readers on the team post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open. Non-reviewers are rotated out after each book.</p>
+        <p>Readers on the team post an honest review of any rating on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open. Non-reviewers are rotated out after each book.</p>
         <p>The form asks for an email address and a first name. Where you review is optional: Amazon, Goodreads, BookBub, or a blog or other place.</p>
         <!-- MailerLite ARC form NaZicw. The form must add people to the MailerLite group "ARC waitlist". Do not use the group "ARC team". -->
         <div class="ml-embedded" data-form="NaZicw"></div>
