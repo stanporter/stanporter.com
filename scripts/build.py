@@ -209,6 +209,7 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>Copyright 2027 Stan Porter</p>
+      <p class="footer-line">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
       <p><a href="/privacy">Privacy</a> · <a href="/newsletter">Newsletter</a></p>
     </div>
   </footer>
@@ -226,7 +227,7 @@ def home_page() -> str:
         <p class="eyebrow">Military science fiction</p>
         <h1>Stan Porter</h1>
         <hr class="rule">
-        <p class="tagline">{esc(DATA["tagline"])}</p>
+        <p class="tagline">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
       </section>
 
       <section class="section" aria-labelledby="next-release-heading">
@@ -272,7 +273,7 @@ def home_page() -> str:
     """
     return layout(
         "Stan Porter",
-        "Stan Porter writes grounded military science fiction. Next release: Miller's Guy (Eli) Book 1, Dust Hold, on February 4, 2027.",
+        "Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.",
         "/",
         body,
     )
@@ -337,19 +338,16 @@ def about_page() -> str:
         <p class="eyebrow">About</p>
         <h1>Stan Porter</h1>
         <hr class="rule">
-        <p class="tagline">Grounded military science fiction: procedural, and competence-driven.</p>
+        <p class="tagline">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
       </section>
       <section class="section prose">
-        <div class="todo">
-          <p class="todo-mark">TODO</p>
-          <p>TODO: Short author biography.</p>
-        </div>
+        <p>Stan Porter writes in the long half of hurry-up-and-wait: airport gates, hotel rooms, meeting rooms where the meeting never quite starts, and the hops, long and short, in between. The Miller's Guy world began as a single note on a phone and grew, one delay at a time, into a mind map that looked like a spider's web, and then into twenty-four books. He writes the people behind the console: the ones holding the logs, the ledgers, and the calm voice on the net.</p>
       </section>
     </div>
     """
     return layout(
         "About",
-        "About Stan Porter, author of grounded military science fiction.",
+        "Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.",
         "/about",
         body,
     )
@@ -367,7 +365,7 @@ def privacy_page() -> str:
       <section class="section prose">
         <div class="policy-note">
           <p class="todo-mark">Template for the author to review</p>
-          <p>This page is a plain-English template for an author newsletter site. It is not legal advice. Review it, fill in the TODO contact email, and update it before relying on it.</p>
+          <p>This page is a plain-English template for an author newsletter site. It is not legal advice. Review it and update it before relying on it.</p>
         </div>
 
         <h2>Who this covers</h2>
@@ -405,7 +403,7 @@ def privacy_page() -> str:
         <p>When the MailerLite form is embedded, MailerLite may set cookies needed to run that form. If that happens, this policy should be updated to say so.</p>
 
         <h2>Contact</h2>
-        <p>TODO: contact email.</p>
+        <p><a href="mailto:stan@stanporter.com">stan@stanporter.com</a></p>
       </section>
     </div>
     """
@@ -457,17 +455,14 @@ def contact_page() -> str:
         <p class="tagline">Email is the contact method for this site.</p>
       </section>
       <section class="section prose">
-        <div class="todo">
-          <p class="todo-mark">TODO</p>
-          <p>Contact email: TODO</p>
-        </div>
+        <p><a href="mailto:stan@stanporter.com">stan@stanporter.com</a></p>
         <p>Newsletter sign-up is on the <a href="/newsletter">newsletter page</a>. Privacy requests are described in the <a href="/privacy">privacy policy</a>.</p>
       </section>
     </div>
     """
     return layout(
         "Contact",
-        "Contact Stan Porter. The contact email is still a placeholder.",
+        "Contact Stan Porter at stan@stanporter.com.",
         "/contact",
         body,
     )
