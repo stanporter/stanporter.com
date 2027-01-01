@@ -2,7 +2,7 @@
 
 Static author site for Stan Porter. Plain HTML, CSS, and a small script. No framework.
 
-The files are meant to be served from the domain root. `CNAME` contains `stanporter.com` for GitHub Pages. `.nojekyll` keeps Pages from running Jekyll.
+The files are meant to be served from the domain root. `CNAME` contains `stanporter.com` for GitHub Pages. `.nojekyll` keeps Pages from running Jekyll. The workflow in `.github/workflows/pages.yml` publishes the static files from `main`.
 
 ## Pages
 

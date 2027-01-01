@@ -1,0 +1,61 @@
+name: Deploy static site to Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          python3 - <<'PY'
+          import os, shutil
+          skip = {".git", ".github", "scripts", "README.md", "_site"}
+          os.makedirs("_site", exist_ok=True)
+          for name in os.listdir("."):
+              if name in skip:
+                  continue
+              src = os.path.join(".", name)
+              dst = os.path.join("_site", name)
+              if os.path.isdir(src):
+                  shutil.copytree(src, dst)
+              else:
+                  shutil.copy2(src, dst)
+          cname = open("_site/CNAME", encoding="utf-8").read().strip()
+          if cname != "stanporter.com":
+              raise SystemExit(f"CNAME must be stanporter.com, got {cname!r}")
+          for required in (".nojekyll", "index.html", "privacy.html", "books.html"):
+              if not os.path.exists(os.path.join("_site", required)):
+                  raise SystemExit(f"missing {required}")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          include-hidden-files: true
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
