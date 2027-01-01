@@ -308,6 +308,7 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/teaser.js"></script>
+  <script src="/js/header.js" defer></script>
   <meta property="og:title" content="Stan Porter">
   <meta property="og:image" content="/og.jpg">
   <meta property="og:image:type" content="image/jpeg">

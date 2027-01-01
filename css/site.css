@@ -47,6 +47,7 @@
 }
 
 :root {
+  --header-offset: 8.25rem;
   --bg: #1b1e22;
   --bg-raised: #23272d;
   --bg-card: #282d34;
@@ -70,6 +71,7 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset, 8.25rem);
 }
 
 body {
@@ -105,7 +107,7 @@ a:hover {
   position: absolute;
   left: 0.75rem;
   top: -3rem;
-  z-index: 20;
+  z-index: 120;
   background: var(--accent);
   color: var(--accent-ink);
   padding: 0.5rem 0.8rem;
@@ -124,8 +126,12 @@ a:hover {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   border-bottom: 1px solid var(--line);
-  background: rgba(27, 30, 34, 0.94);
+  background: #1B1E22;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
 }
 
 .header-inner {
