@@ -539,18 +539,20 @@ html.js .teaser-play[hidden] {
   color: var(--text);
 }
 
-.mailerlite-slot:empty {
-  display: none;
+.ml-embedded {
+  margin: 1rem 0 0.6rem;
+}
+
+.form-fallback {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 
 .coming-release {
   font-family: var(--sans);
   font-size: 0.95rem;
   color: var(--text);
-}
-
-.mailerlite-slot p {
-  margin: 0 0 0.75rem;
 }
 
 .prose {

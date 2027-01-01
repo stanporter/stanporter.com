@@ -19,6 +19,12 @@ MAGNET_GIFT = (
     "Free for subscribers: Mara Chen - Read Everything First, a standalone novella "
     "and prequel companion to Miller's Guy (Eli). Read it first, or anytime."
 )
+MAILERLITE_SCRIPT = (
+    "<script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},"
+    "l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);"
+    "})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');"
+    "ml('account','2897062');</script>"
+)
 COMING_NEXT_BLURB = (
     "The Empire spans the stars and long ago stopped looking down. Hidden in its lodges, "
     "an order with no master plan finds the rare few willing to hang a blade over the throne. "
@@ -435,11 +441,9 @@ def newsletter_page() -> str:
       <section class="section prose">
         <p>{esc(magnet["description"])}</p>
         <p>The newsletter is for release news.</p>
-        <p>Sign-up opens soon. Email <a href="mailto:stan@stanporter.com">stan@stanporter.com</a> and I'll add you.</p>
-        <!-- MailerLite newsletter embed goes in the wrapper below. Keep the hidden teaser_variant field; teaser.js sets it to A or B. -->
-        <div class="mailerlite-slot" data-mailerlite-form data-teaser-variant="A">
-          <input type="hidden" name="teaser_variant" value="A">
-        </div>
+        <div class="ml-embedded" data-form="AAg98r"></div>
+        <noscript><p>Sign-up needs JavaScript. Or email stan@stanporter.com.</p></noscript>
+        <p class="form-fallback">Or email <a href="mailto:stan@stanporter.com">stan@stanporter.com</a>.</p>
         <p>See the <a href="/privacy">privacy policy</a> for how sign-up data will be handled.</p>
       </section>
     </div>
@@ -449,6 +453,7 @@ def newsletter_page() -> str:
         MAGNET_GIFT,
         "/newsletter",
         body,
+        extra_head=MAILERLITE_SCRIPT,
     )
 
 
@@ -490,12 +495,12 @@ def privacy_page() -> str:
         <p>This policy describes the Stan Porter author site and the newsletter connected to it. The site is run under the pen name Stan Porter.</p>
 
         <h2>What this site collects</h2>
-        <p>The pages themselves do not ask for an account. The newsletter sign-up, once the MailerLite form is embedded, will ask for an email address and any other fields that form shows. The ARC waitlist form on the <a href="/arc">ARC page</a>, once embedded, will ask for an email address, a first name, and an optional note on where you review. Until those forms are embedded, this site does not collect email addresses.</p>
+        <p>The pages themselves do not ask for an account. The newsletter sign-up asks for an email address and any other fields that form shows. The ARC waitlist form on the <a href="/arc">ARC page</a> asks for an email address, a first name, and an optional note on where you review.</p>
         <p>If you write to the contact address, the email and whatever you include in it are received so the message can be answered.</p>
 
         <h2>Newsletter sign-ups</h2>
         <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella offered to subscribers is Mara Chen - Read Everything First, a standalone novella and prequel companion to Miller's Guy (Eli).</p>
-        <p>The Dust Hold teaser test stores only the letter A or B in this browser, so the same cut is shown again. That value can be passed into the sign-up form as <code>teaser_variant</code> so sign-ups can be compared by teaser cut. It is not used to identify you.</p>
+        <p>The Dust Hold teaser test stores only the letter A or B in this browser, so the same cut is shown again. That preference stays on the device. It is not sent with the sign-up form, and it is not used to identify you.</p>
 
         <h2>ARC waitlist</h2>
         <p>The <a href="/arc">ARC page</a> is the waitlist for advance reader copies. Those sign-ups are processed by MailerLite, the same service that processes the newsletter. MailerLite stores the email address, first name, and any optional review location you give, and places the sign-up in the ARC waitlist group. Applicants are invited as spots open. The waitlist is not the ARC team group.</p>
@@ -516,9 +521,9 @@ def privacy_page() -> str:
         <p>You can ask to see the personal data held about you, or ask for it to be deleted. Send that request to the contact email below. The request will be handled for the newsletter list, delivery records the author controls, and mailbox copies, as far as those services allow.</p>
 
         <h2>Cookies, local storage, and analytics</h2>
-        <p>This site does not use tracking cookies and does not run analytics. It does not load third-party analytics scripts.</p>
+        <p>The <a href="/newsletter">newsletter</a> and <a href="/arc">ARC</a> pages, and only those pages, load MailerLite's form script. That script may set cookies. Those forms use Google reCAPTCHA to block spam. reCAPTCHA is subject to <a href="https://policies.google.com/privacy">Google's privacy policy</a> and <a href="https://policies.google.com/terms">Google's terms</a>.</p>
+        <p>The rest of the site sets no cookies and has no analytics. It does not load third-party analytics scripts.</p>
         <p>It stores one preference in the browser's local storage: which Dust Hold teaser cut to show. That preference stays on the device. It is not a cookie.</p>
-        <p>When the MailerLite form is embedded, MailerLite may set cookies needed to run that form. If that happens, this policy should be updated to say so.</p>
 
         <h2>Contact</h2>
         <p><a href="mailto:stan@stanporter.com">stan@stanporter.com</a></p>
@@ -545,9 +550,10 @@ def arc_page() -> str:
       <section class="section prose">
         <p>Readers on the team post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open. Non-reviewers are rotated out after each book.</p>
         <p>The form asks for an email address and a first name. Where you review is optional: Amazon, Goodreads, BookBub, or a blog or other place.</p>
-        <p>Applications open soon. Want a spot on the waitlist now? Email <a href="mailto:stan@stanporter.com?subject=ARC">stan@stanporter.com</a> with the subject ARC.</p>
-        <!-- MailerLite ARC embed goes in the wrapper below. The form must add people to the MailerLite group "ARC waitlist". Do not use the group "ARC team". Fields: email, first name, and optional "Where do you review?" with Amazon, Goodreads, BookBub, and blog/other. -->
-        <div class="mailerlite-slot" data-mailerlite-form data-mailerlite-group="ARC waitlist"></div>
+        <!-- MailerLite ARC form NaZicw. The form must add people to the MailerLite group "ARC waitlist". Do not use the group "ARC team". -->
+        <div class="ml-embedded" data-form="NaZicw"></div>
+        <noscript><p>Sign-up needs JavaScript. Or email stan@stanporter.com.</p></noscript>
+        <p class="form-fallback">Or email <a href="mailto:stan@stanporter.com?subject=ARC">stan@stanporter.com</a> with the subject ARC.</p>
         <p>See the <a href="/privacy">privacy policy</a> for how sign-up data will be handled.</p>
       </section>
     </div>
@@ -557,6 +563,7 @@ def arc_page() -> str:
         "Join the Stan Porter ARC waitlist. Advance reader copies go to a capped team of about 100 readers.",
         "/arc",
         body,
+        extra_head=MAILERLITE_SCRIPT,
     )
 
 

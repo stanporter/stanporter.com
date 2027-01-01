@@ -78,13 +78,6 @@
       video.load();
     });
 
-    document.querySelectorAll("[data-mailerlite-form]").forEach(function (slot) {
-      slot.setAttribute("data-teaser-variant", variant);
-    });
-
-    document.querySelectorAll('input[name="teaser_variant"]').forEach(function (input) {
-      input.value = variant;
-    });
   }
 
   function bindPlayers() {

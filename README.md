@@ -35,7 +35,7 @@ Force a cut for testing:
 - `/?teaser=a`
 - `/?teaser=b`
 
-The same letter is written to the newsletter form wrapper as `data-teaser-variant` and as a hidden input named `teaser_variant`.
+The teaser cut stays in `localStorage`. It is not passed into the MailerLite forms.
 
 ## Local preview
 
@@ -52,5 +52,5 @@ Accent color is `#C9A24A`. The header uses the transparent SP bar beside the wor
 ## Still to add
 
 - Buy links
-- MailerLite newsletter embed
-- MailerLite ARC waitlist embed, group ARC waitlist
+
+Newsletter and ARC use MailerLite's official embeds. The ARC form should keep adding people to the MailerLite group ARC waitlist.
