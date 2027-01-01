@@ -1,0 +1,237 @@
+{
+  "author": "Stan Porter",
+  "tagline": "Grounded military science fiction: procedural, and competence-driven.",
+  "nextReleaseId": "dust-hold",
+  "readerMagnetId": "read-everything-first",
+  "series": [
+    {
+      "id": "millers-guy",
+      "name": "Miller's Guy (Eli)",
+      "kind": "series",
+      "books": [
+        {
+          "id": "dust-hold",
+          "number": 1,
+          "title": "Dust Hold",
+          "releaseLabel": "February 4, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null,
+          "teaser": true
+        },
+        {
+          "id": "legacy-calibration",
+          "number": 2,
+          "title": "Legacy Calibration",
+          "releaseLabel": "February 18, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "read-in",
+          "number": 3,
+          "title": "Read In",
+          "releaseLabel": "March 4, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "someone-on-high",
+          "number": 4,
+          "title": "Someone on High",
+          "releaseLabel": "April 1, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "weather-of-record",
+          "number": 5,
+          "title": "Weather of Record",
+          "releaseLabel": "May 6, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "no-edges",
+          "number": 6,
+          "title": "No Edges",
+          "releaseLabel": "June 3, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "off-the-radio",
+          "number": 7,
+          "title": "Off the Radio",
+          "releaseLabel": "September 7, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        }
+      ]
+    },
+    {
+      "id": "romeo-delta",
+      "name": "Romeo Delta",
+      "kind": "series",
+      "books": [
+        {
+          "id": "caprock",
+          "number": 1,
+          "title": "Caprock",
+          "releaseLabel": "July 1, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "burr-not-blade",
+          "number": 2,
+          "title": "Burr, Not Blade",
+          "releaseLabel": "2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "out-of-spite",
+          "number": 3,
+          "title": "Out of Spite",
+          "releaseLabel": "2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "whaleback",
+          "number": 4,
+          "title": "Whaleback",
+          "releaseLabel": "2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "not-on-a-phone",
+          "number": 5,
+          "title": "Not on a Phone",
+          "releaseLabel": "2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "find-the-rest",
+          "number": 6,
+          "title": "Find the Rest",
+          "releaseLabel": "2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "everybody-home",
+          "number": 7,
+          "title": "Everybody Home",
+          "releaseLabel": "January 6, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        }
+      ]
+    },
+    {
+      "id": "novellas",
+      "name": "Novellas",
+      "kind": "novellas",
+      "books": [
+        {
+          "id": "read-everything-first",
+          "number": null,
+          "title": "Mara Chen - Read Everything First",
+          "releaseLabel": "Free for newsletter subscribers",
+          "description": "Description coming soon.",
+          "buyUrl": null,
+          "readerMagnet": true
+        },
+        {
+          "id": "originator-only",
+          "number": null,
+          "title": "Halvorsen - Originator Only",
+          "releaseLabel": "December 9, 2027",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "then-you-say-your-name",
+          "number": null,
+          "title": "Keller & Odhiambo - Then You Say Your Name",
+          "releaseLabel": "January 20, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        }
+      ]
+    },
+    {
+      "id": "the-legend",
+      "name": "The Legend",
+      "kind": "series",
+      "books": [
+        {
+          "id": "whereabouts",
+          "number": 1,
+          "title": "Whereabouts",
+          "releaseLabel": "February 3, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "light-disguise",
+          "number": 2,
+          "title": "Light Disguise",
+          "releaseLabel": "March 2, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "instrument-support",
+          "number": 3,
+          "title": "Instrument Support",
+          "releaseLabel": "April 6, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "in-daylight",
+          "number": 4,
+          "title": "In Daylight",
+          "releaseLabel": "May 4, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        }
+      ]
+    },
+    {
+      "id": "tradewind",
+      "name": "Tradewind",
+      "kind": "series",
+      "books": [
+        {
+          "id": "nine-counties",
+          "number": 1,
+          "title": "Nine Counties",
+          "releaseLabel": "June 1, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "position-four",
+          "number": 2,
+          "title": "Position Four",
+          "releaseLabel": "July 6, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        },
+        {
+          "id": "name-to-be-picked",
+          "number": 3,
+          "title": "Name to Be Picked",
+          "releaseLabel": "August 3, 2028",
+          "description": "Description coming soon.",
+          "buyUrl": null
+        }
+      ]
+    }
+  ]
+}

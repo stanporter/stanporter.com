@@ -1,3 +1,52 @@
-# New repo
+# Stan Porter
 
-This repo was created by a Cursor cloud agent.
+Static author site for Stan Porter. Plain HTML, CSS, and a small script. No framework.
+
+## Pages
+
+- `/` Home
+- `/books` Catalog
+- `/newsletter` Sign-up placeholder and free novella
+- `/about` Biography placeholder
+- `/privacy` Privacy policy
+- `/contact` Contact placeholder
+
+## Update the catalog
+
+Edit `data/books.json`, then run:
+
+```sh
+python3 scripts/build.py
+```
+
+That rewrites the HTML pages. Buy links go in each book's `buyUrl`. Leave `null` to keep the placeholder.
+
+## Dust Hold teaser test
+
+Variant A is the main cut. Variant B is the clean cut.
+
+On a first visit the site assigns A or B at random, 50/50, and stores that letter in `localStorage` under `stanporter-teaser-variant`. Later visits reuse it. There are no cookies and no analytics.
+
+Force a cut for testing:
+
+- `/?teaser=a`
+- `/?teaser=b`
+
+The same letter is written to the newsletter placeholder as `data-teaser-variant` and as a hidden input named `teaser_variant`.
+
+## Local preview
+
+```sh
+python3 scripts/serve.py --port 4173
+```
+
+Then open `http://127.0.0.1:4173/` and `http://127.0.0.1:4173/privacy`.
+
+## Placeholders still open
+
+- Book descriptions
+- Buy links
+- About biography
+- Contact email
+- Privacy contact email
+- MailerLite embed
