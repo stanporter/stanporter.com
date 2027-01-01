@@ -10,6 +10,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "books.json").read_text(encoding="utf-8"))
 
+AUTHOR_LINE = (
+    "Stan Porter writes science fiction in the long half of hurry-up-and-wait: "
+    "airports, hotel rooms, and hops long and short."
+)
+COMING_NEXT_TITLE = "The Emperor's Swords of Damocles"
+COMING_NEXT_BLURB = (
+    "The Empire spans the stars and long ago stopped looking down. Hidden in its lodges, "
+    "an order with no master plan finds the rare few willing to hang a blade over the throne. "
+    "In Book 1, a newly made Sword comes to Low Harbor, a mining world that ran dry while the "
+    "Empire looked away. A criminal cabal, a hard-handed corporation and the people caught "
+    "between them all believe they're the good guys, and he has to learn whether the Empire "
+    "is evil, neglectful, or simply too big to be anything else."
+)
+
 NAV = [
     ("/", "Home"),
     ("/books", "Books"),
@@ -88,6 +102,32 @@ def cover_html(series: dict, book: dict, featured: bool = False) -> str:
     loading = "eager" if featured else "lazy"
     return f"""
           <img class="cover-art{featured_class}" src="{esc(cover)}" width="600" height="960" alt="{esc(cover_alt(series, book))}" loading="{loading}" decoding="async">"""
+
+
+def coming_next_card_html() -> str:
+    return f"""
+          <div class="cover" aria-hidden="true">
+            <span class="cover-series">Coming next</span>
+            <span class="cover-title">{esc(COMING_NEXT_TITLE)}</span>
+            <span class="cover-num">Book 1</span>
+          </div>"""
+
+
+def coming_next_html(heading_id: str) -> str:
+    return f"""
+      <section class="section" aria-labelledby="{esc(heading_id)}">
+        <p class="kicker">Coming next</p>
+        <article class="book" id="emperors-swords">
+          {coming_next_card_html()}
+          <div class="book-body">
+            <h2 id="{esc(heading_id)}">{esc(COMING_NEXT_TITLE)}</h2>
+            <p class="desc">{esc(COMING_NEXT_BLURB)}</p>
+            <div class="actions">
+              <a class="button" href="/newsletter">Join the newsletter to hear when it's out</a>
+            </div>
+          </div>
+        </article>
+      </section>"""
 
 
 def arc_cta_html() -> str:
@@ -209,7 +249,7 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>Copyright 2027 Stan Porter</p>
-      <p class="footer-line">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
+      <p class="footer-line">{esc(AUTHOR_LINE)}</p>
       <p><a href="/privacy">Privacy</a> · <a href="/newsletter">Newsletter</a></p>
     </div>
   </footer>
@@ -224,10 +264,10 @@ def home_page() -> str:
     body = f"""
     <div class="wrap">
       <section class="hero">
-        <p class="eyebrow">Military science fiction</p>
+        <p class="eyebrow">Science fiction</p>
         <h1>Stan Porter</h1>
         <hr class="rule">
-        <p class="tagline">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
+        <p class="tagline">{esc(AUTHOR_LINE)}</p>
       </section>
 
       <section class="section" aria-labelledby="next-release-heading">
@@ -268,12 +308,14 @@ def home_page() -> str:
         </div>
       </section>
 
+      {coming_next_html("coming-next-home")}
+
       {arc_cta_html()}
     </div>
     """
     return layout(
         "Stan Porter",
-        "Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.",
+        AUTHOR_LINE,
         "/",
         body,
     )
@@ -289,6 +331,7 @@ def books_page() -> str:
         <p class="tagline">Every title is listed with its series name.</p>
       </section>
       {catalog_html()}
+      {coming_next_html("coming-next-books")}
       {arc_cta_html()}
     </div>
     """
@@ -332,22 +375,22 @@ def newsletter_page() -> str:
 
 
 def about_page() -> str:
-    body = """
+    body = f"""
     <div class="wrap">
       <section class="hero">
         <p class="eyebrow">About</p>
         <h1>Stan Porter</h1>
         <hr class="rule">
-        <p class="tagline">Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.</p>
+        <p class="tagline">{esc(AUTHOR_LINE)}</p>
       </section>
       <section class="section prose">
-        <p>Stan Porter writes in the long half of hurry-up-and-wait: airport gates, hotel rooms, meeting rooms where the meeting never quite starts, and the hops, long and short, in between. The Miller's Guy world began as a single note on a phone and grew, one delay at a time, into a mind map that looked like a spider's web, and then into twenty-four books. He writes the people behind the console: the ones holding the logs, the ledgers, and the calm voice on the net.</p>
+        <p>Stan Porter writes in the long half of hurry-up-and-wait: airport gates, hotel rooms, meeting rooms where the meeting never quite starts, and the hops, long and short, in between. His first world began as a single note on a phone and grew, one delay at a time, into a mind map that looked like a spider's web, and then into twenty-four books. The next one is an empire. He writes the people who keep enormous systems running, and the ones who have to decide whether those systems deserve to.</p>
       </section>
     </div>
     """
     return layout(
         "About",
-        "Stan Porter writes military science fiction in the long half of hurry-up-and-wait: airports, hotel rooms, and hops long and short.",
+        AUTHOR_LINE,
         "/about",
         body,
     )
