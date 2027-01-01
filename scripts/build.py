@@ -149,8 +149,10 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(full_title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="theme-color" content="#0e0d0c">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1b1e22">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/teaser.js"></script>
   <meta property="og:title" content="Stan Porter">
@@ -159,13 +161,14 @@ def layout(title: str, description: str, current: str, body: str, extra_head: st
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/og.jpg">
   {extra_head}
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="wordmark" href="/">Stan Porter</a>
+      <a class="wordmark" href="/"><img src="/stanporter-mark.svg" width="38" height="16" alt="">Stan Porter</a>
       <nav class="site-nav" aria-label="Primary">
         <ul>
           {nav_html(current)}

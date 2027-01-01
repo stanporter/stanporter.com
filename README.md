@@ -2,6 +2,8 @@
 
 Static author site for Stan Porter. Plain HTML, CSS, and a small script. No framework.
 
+The files are meant to be served from the domain root. `CNAME` contains `stanporter.com` for GitHub Pages. `.nojekyll` keeps Pages from running Jekyll.
+
 ## Pages
 
 - `/` Home
@@ -41,6 +43,10 @@ python3 scripts/serve.py --port 4173
 ```
 
 Then open `http://127.0.0.1:4173/` and `http://127.0.0.1:4173/privacy`.
+
+## Brand
+
+Accent color is `#C9A24A`. The header uses the transparent SP bar beside the wordmark. Favicon files are `favicon.ico` and `favicon-32.png`. The Apple touch icon is `apple-touch-icon.png`.
 
 ## Placeholders still open
 

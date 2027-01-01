@@ -47,15 +47,15 @@
 }
 
 :root {
-  --bg: #0e0d0c;
-  --bg-raised: #171513;
-  --bg-card: #1c1916;
-  --text: #ece6dc;
-  --muted: #b7aea2;
-  --line: #2e2a26;
-  --accent: #c4a574;
-  --accent-ink: #1a140c;
-  --focus: #e0c48a;
+  --bg: #1b1e22;
+  --bg-raised: #23272d;
+  --bg-card: #282d34;
+  --text: #f3eee6;
+  --muted: #b7b3ab;
+  --line: #343a42;
+  --accent: #c9a24a;
+  --accent-ink: #1b1e22;
+  --focus: #e0c27a;
   --max: 68rem;
   --serif: "Liberation Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   --sans: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -125,7 +125,7 @@ a:hover {
 
 .site-header {
   border-bottom: 1px solid var(--line);
-  background: rgba(14, 13, 12, 0.94);
+  background: rgba(27, 30, 34, 0.94);
 }
 
 .header-inner {
@@ -138,6 +138,9 @@ a:hover {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
   color: var(--text);
   text-decoration: none;
   font-family: var(--sans);
@@ -145,6 +148,12 @@ a:hover {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-size: 0.82rem;
+}
+
+.wordmark img {
+  display: block;
+  width: 2.35rem;
+  height: auto;
 }
 
 .wordmark:hover {
@@ -270,7 +279,7 @@ h3 {
   max-width: 100%;
   aspect-ratio: 9 / 16;
   background: #050505;
-  border: 1px solid #3a342c;
+  border: 1px solid #3d4450;
   border-radius: 1.35rem;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -421,9 +430,9 @@ html.js .teaser-play[hidden] {
   width: 10.25rem;
   aspect-ratio: 2 / 3;
   background:
-    linear-gradient(180deg, rgba(196, 165, 116, 0.08), transparent 42%),
-    #12100e;
-  border: 1px solid #3a342c;
+    linear-gradient(180deg, rgba(201, 162, 74, 0.1), transparent 42%),
+    #16191d;
+  border: 1px solid #3d4450;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -467,7 +476,7 @@ html.js .teaser-play[hidden] {
   margin-top: 1rem;
   border: 1px dashed var(--accent);
   padding: 1rem;
-  background: #12100e;
+  background: #16191d;
 }
 
 .mailerlite-slot p {
@@ -484,7 +493,7 @@ html.js .teaser-play[hidden] {
 
 .prose p,
 .prose li {
-  color: #ddd6cc;
+  color: #e4dfd6;
 }
 
 .site-footer {
