@@ -440,6 +440,25 @@ html.js .teaser-play[hidden] {
   padding: 0.9rem 0.8rem;
 }
 
+.cover-art {
+  display: block;
+  width: 10.25rem;
+  height: auto;
+  aspect-ratio: 600 / 960;
+  object-fit: cover;
+  background: #16191d;
+  border: 1px solid #3d4450;
+}
+
+.cover-featured {
+  width: 11.5rem;
+  margin: 0 0 1rem;
+}
+
+.release-copy .desc {
+  margin: 0.4rem 0 0;
+}
+
 .cover-series,
 .cover-num {
   font-family: var(--sans);
@@ -519,6 +538,17 @@ html.js .teaser-play[hidden] {
   color: var(--text);
 }
 
+@media (max-width: 430px) {
+  .site-nav ul {
+    gap: 0.15rem 0.7rem;
+  }
+
+  .site-nav a {
+    font-size: 0.84rem;
+    min-height: 2.4rem;
+  }
+}
+
 @media (min-width: 720px) {
   .book {
     grid-template-columns: 10.25rem 1fr;
@@ -546,7 +576,7 @@ html.js .teaser-play[hidden] {
   }
 
   .book-featured {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto auto 1fr;
     align-items: start;
   }
 

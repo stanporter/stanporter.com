@@ -4,6 +4,7 @@
   "rewrites": [
     { "source": "/books", "destination": "/books.html" },
     { "source": "/newsletter", "destination": "/newsletter.html" },
+    { "source": "/arc", "destination": "/arc.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/contact", "destination": "/contact.html" }

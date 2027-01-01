@@ -9,6 +9,7 @@ The files are meant to be served from the domain root. `CNAME` contains `stanpor
 - `/` Home
 - `/books` Catalog
 - `/newsletter` Sign-up placeholder and free novella
+- `/arc` ARC waitlist placeholder
 - `/about` Biography placeholder
 - `/privacy` Privacy policy
 - `/contact` Contact placeholder
@@ -50,9 +51,9 @@ Accent color is `#C9A24A`. The header uses the transparent SP bar beside the wor
 
 ## Placeholders still open
 
-- Book descriptions
 - Buy links
 - About biography
 - Contact email
 - Privacy contact email
-- MailerLite embed
+- MailerLite newsletter embed
+- MailerLite ARC waitlist embed, group ARC waitlist

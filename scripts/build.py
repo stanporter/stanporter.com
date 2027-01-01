@@ -14,6 +14,7 @@ NAV = [
     ("/", "Home"),
     ("/books", "Books"),
     ("/newsletter", "Newsletter"),
+    ("/arc", "ARC"),
     ("/about", "About"),
     ("/contact", "Contact"),
 ]
@@ -67,14 +68,40 @@ def teaser_html(caption: str) -> str:
         </div>"""
 
 
-def cover_html(series: dict, book: dict) -> str:
-    number = f"Book {book['number']}" if book.get("number") else "Novella"
-    return f"""
+def cover_alt(series: dict, book: dict) -> str:
+    if book.get("number"):
+        return f"{book['title']} — {series['name']} Book {book['number']} cover"
+    return f"{book['title']} — {series['name']} cover"
+
+
+def cover_html(series: dict, book: dict, featured: bool = False) -> str:
+    cover = book.get("cover")
+    if not cover:
+        number = f"Book {book['number']}" if book.get("number") else "Novella"
+        return f"""
           <div class="cover" aria-hidden="true">
             <span class="cover-series">{esc(series["name"])}</span>
             <span class="cover-title">{esc(book["title"])}</span>
             <span class="cover-num">{esc(number)}</span>
           </div>"""
+    featured_class = " cover-featured" if featured else ""
+    loading = "eager" if featured else "lazy"
+    return f"""
+          <img class="cover-art{featured_class}" src="{esc(cover)}" width="600" height="960" alt="{esc(cover_alt(series, book))}" loading="{loading}" decoding="async">"""
+
+
+def arc_cta_html() -> str:
+    return """
+      <section class="section" aria-labelledby="arc-cta-heading">
+        <div class="cta-panel">
+          <p class="kicker">Advance readers</p>
+          <h2 id="arc-cta-heading">Join the ARC team</h2>
+          <p>Advance reader copies go to a capped team of about 100 readers who post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open.</p>
+          <div class="actions">
+            <a class="button" href="/arc">Join the ARC team</a>
+          </div>
+        </div>
+      </section>"""
 
 
 def buy_html(book: dict) -> str:
@@ -88,7 +115,7 @@ def buy_html(book: dict) -> str:
 def book_html(series: dict, book: dict, featured: bool = False) -> str:
     featured_class = " book-featured" if featured else ""
     teaser = teaser_html("Dust Hold teaser. Tap play for sound.") if featured else ""
-    cover = "" if featured else cover_html(series, book)
+    cover = cover_html(series, book, featured=featured)
     return f"""
         <article class="book{featured_class}" id="{esc(book["id"])}">
           {teaser}
@@ -207,10 +234,11 @@ def home_page() -> str:
         <div class="release-layout">
           {teaser_html("Miller's Guy (Eli) Book 1 teaser. Tap play for sound.")}
           <div class="release-copy">
+            {cover_html(series, book, featured=True)}
             <h2 id="next-release-heading">{esc(book["title"])}</h2>
             <p class="kicker">{esc(series_label(series, book))}</p>
             <p class="date">{esc(book["releaseLabel"])}</p>
-            <p class="muted">The first book in Miller's Guy (Eli).</p>
+            <p class="desc">{esc(book["description"])}</p>
             <div class="actions">
               <a class="button" href="/books#{esc(book["id"])}">Book details</a>
               <a class="button button-ghost" href="/newsletter">Get a free novella</a>
@@ -238,6 +266,8 @@ def home_page() -> str:
           {series_overview_html()}
         </div>
       </section>
+
+      {arc_cta_html()}
     </div>
     """
     return layout(
@@ -258,6 +288,7 @@ def books_page() -> str:
         <p class="tagline">Every title is listed with its series name.</p>
       </section>
       {catalog_html()}
+      {arc_cta_html()}
     </div>
     """
     return layout(
@@ -343,12 +374,15 @@ def privacy_page() -> str:
         <p>This policy describes the Stan Porter author site and the newsletter connected to it. The site is run under the pen name Stan Porter.</p>
 
         <h2>What this site collects</h2>
-        <p>The pages themselves do not ask for an account. The newsletter sign-up, once the MailerLite form is embedded, will ask for an email address and any other fields that form shows. Until that form is embedded, this site does not collect email addresses.</p>
+        <p>The pages themselves do not ask for an account. The newsletter sign-up, once the MailerLite form is embedded, will ask for an email address and any other fields that form shows. The ARC waitlist form on the <a href="/arc">ARC page</a>, once embedded, will ask for an email address, a first name, and an optional note on where you review. Until those forms are embedded, this site does not collect email addresses.</p>
         <p>If you write to the contact address, the email and whatever you include in it are received so the message can be answered.</p>
 
         <h2>Newsletter sign-ups</h2>
         <p>Email sign-ups are processed by MailerLite. MailerLite stores the address and sends the newsletter. The free novella offered to subscribers is Mara Chen - Read Everything First.</p>
         <p>The Dust Hold teaser test stores only the letter A or B in this browser, so the same cut is shown again. That value can be passed into the sign-up form as <code>teaser_variant</code> so sign-ups can be compared by teaser cut. It is not used to identify you.</p>
+
+        <h2>ARC waitlist</h2>
+        <p>The <a href="/arc">ARC page</a> is the waitlist for advance reader copies. Those sign-ups are processed by MailerLite, the same service that processes the newsletter. MailerLite stores the email address, first name, and any optional review location you give, and places the sign-up in the ARC waitlist group. Applicants are invited as spots open. The waitlist is not the ARC team group.</p>
 
         <h2>Book deliveries and advance copies</h2>
         <p>Book deliveries, and ARC or beta downloads, are handled through BookFunnel. BookFunnel receives the details needed to deliver the file you asked for.</p>
@@ -379,6 +413,36 @@ def privacy_page() -> str:
         "Privacy",
         "Privacy policy for the Stan Porter author newsletter site. Last updated January 1, 2027.",
         "/privacy",
+        body,
+    )
+
+
+def arc_page() -> str:
+    body = """
+    <div class="wrap">
+      <section class="hero">
+        <p class="eyebrow">Advance readers</p>
+        <h1>Join the ARC team</h1>
+        <hr class="rule">
+        <p class="tagline">Advance reader copies go to a capped team of about 100 readers.</p>
+      </section>
+      <section class="section prose">
+        <p>Readers on the team post an honest review, any rating, on Amazon or Goodreads around release. Applicants join a waitlist and are invited as spots open. Non-reviewers are rotated out after each book.</p>
+        <p>The form asks for an email address and a first name. Where you review is optional: Amazon, Goodreads, BookBub, or a blog or other place.</p>
+        <div class="mailerlite-slot" data-mailerlite-form data-mailerlite-group="ARC waitlist">
+          <p class="kicker">MailerLite form placeholder</p>
+          <p>TODO: Paste the MailerLite embedded form here. This form must add people to the MailerLite group <strong>ARC waitlist</strong>. Do not use the group ARC team.</p>
+          <p class="muted">Fields for that embed: email, first name, and optional “Where do you review?” with Amazon, Goodreads, BookBub, and blog/other.</p>
+          <p class="muted">Until the form is embedded, this page does not collect email addresses.</p>
+        </div>
+        <p>See the <a href="/privacy">privacy policy</a> for how sign-up data will be handled.</p>
+      </section>
+    </div>
+    """
+    return layout(
+        "Join the ARC team",
+        "Join the Stan Porter ARC waitlist. Advance reader copies go to a capped team of about 100 readers.",
+        "/arc",
         body,
     )
 
@@ -436,6 +500,7 @@ def main() -> None:
         "index.html": home_page(),
         "books.html": books_page(),
         "newsletter.html": newsletter_page(),
+        "arc.html": arc_page(),
         "about.html": about_page(),
         "privacy.html": privacy_page(),
         "contact.html": contact_page(),

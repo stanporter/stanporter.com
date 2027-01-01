@@ -42,7 +42,7 @@ jobs:
           cname = open("_site/CNAME", encoding="utf-8").read().strip()
           if cname != "stanporter.com":
               raise SystemExit(f"CNAME must be stanporter.com, got {cname!r}")
-          for required in (".nojekyll", "index.html", "privacy.html", "books.html"):
+          for required in (".nojekyll", "index.html", "privacy.html", "books.html", "arc.html"):
               if not os.path.exists(os.path.join("_site", required)):
                   raise SystemExit(f"missing {required}")
           PY

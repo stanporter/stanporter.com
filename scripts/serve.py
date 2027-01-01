@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CLEAN = {
     "/books": "/books.html",
     "/newsletter": "/newsletter.html",
+    "/arc": "/arc.html",
     "/about": "/about.html",
     "/privacy": "/privacy.html",
     "/contact": "/contact.html",
